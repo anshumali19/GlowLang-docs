@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.14.0** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.14.0.md)).
+The current release is **1.15.0** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.15.0.md)).
 
 ## Done
 
@@ -39,7 +39,10 @@ The current release is **1.14.0** ([release notes](https://github.com/anshumali1
 * ✅ `cron`, `ini`, `retry`, `textwrap` and `humanize`; writing TOML and YAML; YAML anchors; JSON
   Schema `format` checks; shortest diffs in linear space; faster `toml`, `csv`, `url` and
   `semver` (1.14.0).
-* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.4×–7.9×).
+* ✅ Apache License 2.0; `parallel.Pool` keeps worker processes between calls; time per function
+  in `glowlang profile`; a C/C++ embedding API; `libX11` loaded only for windows; faster text
+  comparisons (1.15.0).
+* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.3×–7.6×).
 
 ## Next
 

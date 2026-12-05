@@ -8,7 +8,7 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.14.0 finishes 1.4× to 7.9× faster than
+On the benchmark set in the core repository, GlowLang 1.15.0 finishes 1.3× to 7.6× faster than
 CPython 3.14 (whole-program time including startup, identical output required). It is much slower
 than compiled languages such as C, Go or Rust. The table is in the
 [core README](https://github.com/anshumali19/GlowLang-core#-performance), and
@@ -78,7 +78,8 @@ built on a machine with NVIDIA's `nvcc`.
 Threads share a global interpreter lock, so they overlap waiting (network, sleep), not
 computation. For computation, `parallel.map` (since 1.11.0) runs a function over a list in worker
 processes, one per core: `import "parallel"`, then
-`parallel.map("work.glow", "count_words", files)`. See
+`parallel.map("work.glow", "count_words", files)`. A program that calls it many times can keep its
+workers with `parallel.Pool` (1.15.0). See
 [Using every core](https://github.com/anshumali19/GlowLang-core/blob/main/docs/process_guide.md#using-every-core-import-parallel)
 and [Concurrency](concurrency_and_simd.md).
 
@@ -90,6 +91,8 @@ All repositories are public and accept pull requests:
 * examples and documentation: GlowLang-examples and GlowLang-docs.
 
 ### Can I use GlowLang commercially?
-Yes. GlowLang is licensed under the Apache License 2.0 with the Commons Clause: you may use it for
-any purpose and sell the programs you write with it, but GlowLang itself may not be sold or
-patented. See the [LICENSE](https://github.com/anshumali19/GlowLang-core/blob/main/LICENSE).
+Yes. Since 1.15.0 GlowLang is licensed under the Apache License 2.0: you may use, change and
+redistribute it, including commercially, and sell the programs you write with it. The name
+"GlowLang" and its logos stay the marks of its authors. See the
+[LICENSE](https://github.com/anshumali19/GlowLang-core/blob/main/LICENSE) and
+[NOTICE](https://github.com/anshumali19/GlowLang-core/blob/main/NOTICE).
