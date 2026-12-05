@@ -3,9 +3,9 @@
 Guides for [GlowLang](https://github.com/anshumali19/GlowLang-core), a fast, free programming
 language with Python-like, natural-language syntax: a bytecode VM with x86-64 and ARM64 JITs, a
 generational garbage collector, and built-in HTTP, WebSockets, PostgreSQL, SQLite, JSON and SIMD
-tensors. On its benchmark set it runs 1.4× to 7.9× faster than CPython.
+tensors. On its benchmark set it runs 1.3× to 7.6× faster than CPython.
 
-The current release is **1.14.0** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.14.0.md): five more standard modules written in GlowLang (`cron` schedules, `ini` files, `retry` with growing waits, `textwrap` and `humanize`), writing TOML and YAML, YAML anchors, `format` checks in JSON Schema, shortest diffs for large changes, `.env` files from `glowlang new`, and faster `toml`, `csv`, `url` and `semver`).
+The current release is **1.15.0** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.15.0.md): the Apache License 2.0, `parallel.Pool` for reusable worker processes, per-function timings in `glowlang profile`, a C/C++ embedding API, on-demand `libX11` loading on Linux, and faster text comparisons, `url`, `semver` and `collections.Heap`).
 
 ## Contents
 
@@ -49,7 +49,8 @@ echo 'export PATH="$HOME/glowlang:$PATH"' >> ~/.bashrc && export PATH="$HOME/glo
 glowlang --version
 ```
 
-Needs glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, Fedora 36+), libX11 and SQLite.
+Needs glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, Fedora 36+) and SQLite. `gui.open` also
+needs libX11, which is loaded only when a program opens a window.
 
 ### macOS (Apple silicon and Intel)
 
@@ -73,7 +74,7 @@ To update later on Linux or macOS, run `gdu install glowlang`: it installs the l
 ```bash
 git clone https://github.com/anshumali19/GlowLang-core.git
 cd GlowLang-core
-make                # Linux/macOS (gcc, flex, bison, libsqlite3-dev, libssl-dev, libx11-dev)
+make                # Linux/macOS (gcc, flex, bison, libsqlite3-dev, libssl-dev)
 .\build.bat         # Windows (Visual Studio Build Tools, win_flex/win_bison, vcpkg)
 ```
 
