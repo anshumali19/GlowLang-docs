@@ -8,7 +8,7 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.15.0 finishes 1.3× to 7.6× faster than
+On the benchmark set in the core repository, GlowLang 1.16.0 finishes 1.3× to 7.6× faster than
 CPython 3.14 (whole-program time including startup, identical output required). It is much slower
 than compiled languages such as C, Go or Rust. The table is in the
 [core README](https://github.com/anshumali19/GlowLang-core#-performance), and
@@ -75,13 +75,29 @@ CSV loading. CUDA kernels are compiled in only when GlowLang is
 built on a machine with NVIDIA's `nvcc`.
 
 ### Can threads use several CPU cores?
-Threads share a global interpreter lock, so they overlap waiting (network, sleep), not
-computation. For computation, `parallel.map` (since 1.11.0) runs a function over a list in worker
-processes, one per core: `import "parallel"`, then
+Threads made with `spawn` share a global interpreter lock, so they overlap waiting (network,
+sleep), not computation. For computation, `parallel.map` runs a function over a list on worker
+threads, one per core, each with its own interpreter, heap and lock, so they compute at the same
+time (since 1.16.0; before, the workers were processes): `import "parallel"`, then
 `parallel.map("work.glow", "count_words", files)`. A program that calls it many times can keep its
-workers with `parallel.Pool` (1.15.0). See
+workers with `parallel.Pool`. See
 [Using every core](https://github.com/anshumali19/GlowLang-core/blob/main/docs/process_guide.md#using-every-core-import-parallel)
 and [Concurrency](concurrency_and_simd.md).
+
+### Why can't other computers reach my server?
+Since 1.16.2 a server started without a host (`Server(8080)`, `http.listen(8080)`) accepts
+connections only from the same computer, so a program does not open itself to the network by
+accident. Give a host to let others in, as a server in a container or one reached directly must:
+`Server(8080, "0.0.0.0")`. A server behind a reverse proxy on the same machine needs no host. See
+the [GlowWeb tutorial](https://github.com/anshumali19/GlowLang-core/blob/main/docs/glowweb_tutorial.md).
+
+### Can GlowLang programs be compiled?
+`glowlang package` makes a one-file executable that holds the runtime and the program.
+`glowlang build --c` (1.16.0) makes the same file with the program's typed `int`, `float` and
+`bool` functions compiled to C, and lists which functions went to C and why the others did not.
+It works on Linux and Windows; it has not been tried on macOS, and the Microsoft Store install
+does not include the library it links with. See
+[compiling typed functions to C](https://github.com/anshumali19/GlowLang-core/blob/main/docs/language_reference.md#compiling-typed-functions-to-c).
 
 ### How do I contribute?
 All repositories are public and accept pull requests:

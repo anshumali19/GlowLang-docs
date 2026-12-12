@@ -3,13 +3,13 @@
 Guides for [GlowLang](https://github.com/anshumali19/GlowLang-core), a fast, free programming
 language with Python-like, natural-language syntax: a bytecode VM with x86-64 and ARM64 JITs, a
 generational garbage collector, and built-in HTTP, WebSockets, PostgreSQL, SQLite, JSON and SIMD
-tensors. On its benchmark set it runs 1.3× to 7.6× faster than CPython.
+tensors. On its benchmark set (measured with 1.16.0) it runs 1.3× to 7.6× faster than CPython.
 
-The current release is **1.15.0** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.15.0.md): the Apache License 2.0, `parallel.Pool` for reusable worker processes, per-function timings in `glowlang profile`, a C/C++ embedding API, on-demand `libX11` loading on Linux, and faster text comparisons, `url`, `semver` and `collections.Heap`).
+The current release is **1.16.2** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.2.md): servers accept connections only from the same computer unless given a host, `time()`, security fixes and faster float printing). 1.16.0 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.0.md)) brought declared types, `glowlang build --c` to compile typed functions to C, module permissions, `threads.lock()`, `parallel` workers as threads, `fs.watch`, and the playground running in the browser.
 
 ## Contents
 
-* **[Syntax Guide](syntax.md)** — variables, `when`, `every`, blueprints, named arguments, `match`, sets, `??`, `finally`, generators, `with`
+* **[Syntax Guide](syntax.md)** — variables, `when`, `every`, blueprints, named arguments, `match`, sets, `??`, `finally`, generators, `with`, decorators, declared types, `time()`
 * **[Tutorial: Building a Counter](tutorials.md)** — your first program
 * **[Concurrency, SIMD and Blueprints](concurrency_and_simd.md)**
 * **[Native Modules](tutorials/flagship_hardware_acceleration.md)** — BLAKE3, JSON, INT4 weights, sockets, PNG headers

@@ -11,7 +11,9 @@ objects with `blueprint`.
 lock (GIL): only one thread runs GlowLang code at a time, and the lock is released while a
 thread sleeps or waits on the network (`os.sleep`, `os.system`, HTTP and TLS sockets). So
 threads let a program **wait on several things at once**; they do not run computations on
-several CPU cores in parallel.
+several CPU cores in parallel. For that, `parallel.map` and `parallel.Pool` run work on worker
+threads that each have their own interpreter, heap and lock
+([using every core](https://github.com/anshumali19/GlowLang-core/blob/main/docs/process_guide.md#using-every-core-import-parallel)).
 
 ```glow
 func worker(id):

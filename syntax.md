@@ -276,3 +276,46 @@ show greet("asha")                        # HELLO ASHA!
 
 The [language reference](https://github.com/anshumali19/GlowLang-core/blob/main/docs/language_reference.md)
 covers every statement, operator and built-in function.
+
+## 17. Declared Types
+A parameter, a return value and a variable can be given a type, with `n: int` and `-> int` or
+`n as int` and `gives int`. The value is checked on every call, return and assignment, in the
+interpreter and in compiled code alike. `glowlang build --c` compiles typed `int`, `float` and
+`bool` functions to C ([language reference](https://github.com/anshumali19/GlowLang-core/blob/main/docs/language_reference.md#declared-types)).
+
+```glow
+func fib(n: int) -> int:
+    when n < 2:
+        return n
+    end
+    return fib(n - 1) + fib(n - 2)
+end
+
+func half(x as float) gives float:
+    return x / 2
+end
+
+show fib(20)                              # 6765
+show half(3)                              # 1.5
+let count: int = 0
+count += 1
+try:
+    fib("5")
+catch e:
+    show e                                # fib: n must be int, not string
+end
+```
+
+## 18. Timing Code
+`time()` gives the seconds since 1970 as a float, so the difference of two calls is how long the
+code between them took.
+
+```glow
+let start = time()
+let total = 0
+for i in range(1000000):
+    total += i
+end
+show total                                # 499999500000
+show "took", time() - start, "seconds"
+```
