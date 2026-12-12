@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.15.0** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.15.0.md)).
+The current release is **1.16.2** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.2.md)).
 
 ## Done
 
@@ -19,7 +19,8 @@ The current release is **1.15.0** ([release notes](https://github.com/anshumali1
 * ✅ Language Server Protocol support and editor integrations (VS Code, Neovim, Sublime, Helix,
   JetBrains).
 * ✅ Continuous integration on Windows, Linux (with AddressSanitizer, interpreter-only and GC
-  stress runs) and macOS; 289 test programs with checked output.
+  stress runs) and macOS; 332 test programs with checked output, also run under
+  ThreadSanitizer.
 * ✅ Releases built and tested by CI for Windows x64, Linux x64 and macOS (Apple silicon and
   Intel), and a Microsoft Store version signed by Microsoft.
 * ✅ Generators (`yield`, `yield from`, `next`) and `with` blocks for resources (1.9.0).
@@ -42,12 +43,22 @@ The current release is **1.15.0** ([release notes](https://github.com/anshumali1
 * ✅ Apache License 2.0; `parallel.Pool` keeps worker processes between calls; time per function
   in `glowlang profile`; a C/C++ embedding API; `libX11` loaded only for windows; faster text
   comparisons (1.15.0).
-* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.3×–7.6×).
+* ✅ Declared types for parameters, return values and variables; `glowlang build --c` to
+  compile typed functions to C; module permissions; `threads.lock()`; `parallel` workers as
+  threads with their own interpreter, heap and lock; `fs.watch`; the playground in the browser
+  (1.16.0).
+* ✅ Servers listen on the same computer only unless given a host; `time()`; response headers
+  with line breaks and hidden files in static folders refused; faster float printing and
+  `parallel` transfers (1.16.2).
+* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.3×–7.6×,
+  measured with 1.16.0).
 
 ## Next
 
-* ⏳ **Threads on several cores**: threads still share a global interpreter lock;
-  `parallel.map` uses separate processes instead.
+* ⏳ **`spawn` threads on several cores**: `parallel` workers already compute on every core,
+  each with its own heap, but threads made with `spawn` still share one interpreter lock.
+* ⏳ **Freeing idle `parallel` workers**: a pool's worker threads and heaps stay until the
+  program ends.
 * ⏳ **Signed downloads outside the Store**, so the Windows zip runs without SmartScreen warnings.
 
 ## Later
