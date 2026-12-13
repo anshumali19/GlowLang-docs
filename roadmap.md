@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.16.2** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.2.md)).
+The current release is **1.16.3** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.3.md)).
 
 ## Done
 
@@ -50,6 +50,7 @@ The current release is **1.16.2** ([release notes](https://github.com/anshumali1
 * ✅ Servers listen on the same computer only unless given a host; `time()`; response headers
   with line breaks and hidden files in static folders refused; faster float printing and
   `parallel` transfers (1.16.2).
+* ✅ `glowlang build --c` on macOS; `parallel` workers idle for 10 seconds are freed (1.16.3).
 * ✅ Faster than CPython 3.14 on every program in the benchmark set (1.3×–7.6×,
   measured with 1.16.0).
 
@@ -57,8 +58,6 @@ The current release is **1.16.2** ([release notes](https://github.com/anshumali1
 
 * ⏳ **`spawn` threads on several cores**: `parallel` workers already compute on every core,
   each with its own heap, but threads made with `spawn` still share one interpreter lock.
-* ⏳ **Freeing idle `parallel` workers**: a pool's worker threads and heaps stay until the
-  program ends.
 * ⏳ **Signed downloads outside the Store**, so the Windows zip runs without SmartScreen warnings.
 
 ## Later

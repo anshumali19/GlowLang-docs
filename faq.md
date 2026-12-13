@@ -95,8 +95,8 @@ the [GlowWeb tutorial](https://github.com/anshumali19/GlowLang-core/blob/main/do
 `glowlang package` makes a one-file executable that holds the runtime and the program.
 `glowlang build --c` (1.16.0) makes the same file with the program's typed `int`, `float` and
 `bool` functions compiled to C, and lists which functions went to C and why the others did not.
-It works on Linux and Windows; it has not been tried on macOS, and the Microsoft Store install
-does not include the library it links with. See
+It works on Linux, macOS (since 1.16.3) and Windows; the Microsoft Store install does not
+include the library it links with. See
 [compiling typed functions to C](https://github.com/anshumali19/GlowLang-core/blob/main/docs/language_reference.md#compiling-typed-functions-to-c).
 
 ### How do I contribute?
