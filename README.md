@@ -5,7 +5,7 @@ language with Python-like, natural-language syntax: a bytecode VM with x86-64 an
 generational garbage collector, and built-in HTTP, WebSockets, PostgreSQL, SQLite, JSON and SIMD
 tensors. On its benchmark set (measured with 1.16.0) it runs 1.3× to 7.6× faster than CPython.
 
-The current release is **1.16.2** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.2.md): servers accept connections only from the same computer unless given a host, `time()`, security fixes and faster float printing). 1.16.0 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.0.md)) brought declared types, `glowlang build --c` to compile typed functions to C, module permissions, `threads.lock()`, `parallel` workers as threads, `fs.watch`, and the playground running in the browser.
+The current release is **1.16.3** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.3.md): `glowlang build --c` on macOS, and idle `parallel` workers are freed). 1.16.2 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.2.md)) made servers accept connections only from the same computer unless given a host. 1.16.0 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.0.md)) brought declared types, `glowlang build --c` to compile typed functions to C, module permissions, `threads.lock()`, `parallel` workers as threads, `fs.watch`, and the playground running in the browser.
 
 ## Contents
 
