@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.16.3** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.3.md)).
+The current release is **1.16.4** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.4.md)).
 
 ## Done
 
@@ -51,6 +51,9 @@ The current release is **1.16.3** ([release notes](https://github.com/anshumali1
   with line breaks and hidden files in static folders refused; faster float printing and
   `parallel` transfers (1.16.2).
 * ✅ `glowlang build --c` on macOS; `parallel` workers idle for 10 seconds are freed (1.16.3).
+* ✅ Releases and registry packages signed and checked by `gdu`; `fs.read` and `fs.write` keep
+  every byte; `tcp.connect`; limits for slow web clients; fixes in `http.request` and the Redis
+  client; hardened builds (1.16.4).
 * ✅ Faster than CPython 3.14 on every program in the benchmark set (1.3×–7.6×,
   measured with 1.16.0).
 
