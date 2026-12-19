@@ -14,6 +14,13 @@ than compiled languages such as C, Go or Rust. The table is in the
 [core README](https://github.com/anshumali19/GlowLang-core#-performance), and
 `benchmarks/run-benchmarks.sh` (Linux, macOS) and `run-benchmarks.ps1` (Windows) produce it.
 
+### How much energy does it use?
+On a Windows laptop (Intel Core i7-14650HX), GlowLang 1.16.5 used less CPU energy than Python 3.13
+on each of the six programs where both readings were steady: Python used 2.75× to 26.7× as much
+per pass of the work. The figures come from the CPU's RAPL energy counter, less the idle draw, in
+[RESULTS-energy-windows.md](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md) (`run-benchmarks.ps1`). Repeated runs agree within
+about 27%, so read the ratios as rough.
+
 ### How do I install GlowLang?
 On Windows, from the [Microsoft Store](https://apps.microsoft.com/detail/9P2D8F466LBX) or with
 `winget install --id 9P2D8F466LBX --source msstore`. On Linux and macOS, download and unpack the
