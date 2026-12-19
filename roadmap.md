@@ -57,8 +57,8 @@ The current release is **1.16.5** ([release notes](https://github.com/anshumali1
 * ✅ `glowlang run --allow` limits a whole program, through the kernel on Linux; GlowWeb waits
   for all connections in one loop; fuzzing fixes in the TOML, YAML, CSV and INI readers; fewer
   page faults with `parallel` workers (1.16.5).
-* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.3×–7.6×,
-  measured with 1.16.0).
+* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.4×–8.4×,
+  measured with 1.16.5), and compared with nine more languages on the same programs.
 * ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.75×–26.7× as
   much energy as GlowLang on the programs where both readings were steady (1.16.5).
 
