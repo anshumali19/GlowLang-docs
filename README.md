@@ -3,7 +3,9 @@
 Guides for [GlowLang](https://github.com/anshumali19/GlowLang-core), a fast, free programming
 language with Python-like, natural-language syntax: a bytecode VM with x86-64 and ARM64 JITs, a
 generational garbage collector, and built-in HTTP, WebSockets, PostgreSQL, SQLite, JSON and SIMD
-tensors. On its benchmark set (measured with 1.16.0) it runs 1.3× to 7.6× faster than CPython.
+tensors. On its benchmark set (measured with 1.16.0) it runs 1.3× to 7.6× faster than CPython,
+and on a Windows laptop Python 3.13 used 2.75× to 26.7× as much CPU energy as GlowLang 1.16.5
+([energy results](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md)).
 
 The current release is **1.16.5** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.5.md): `glowlang run --allow` held by the kernel on Linux, GlowWeb waiting for all connections in one loop, and fixes found by fuzzing the file-format readers). 1.16.4 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.4.md)) brought signed downloads checked by `gdu`, `fs.read` and `fs.write` keep every byte, `tcp.connect`, and security fixes. 1.16.3 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.3.md)) brought `glowlang build --c` on macOS and freed idle `parallel` workers. 1.16.2 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.2.md)) made servers accept connections only from the same computer unless given a host. 1.16.0 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.0.md)) brought declared types, `glowlang build --c` to compile typed functions to C, module permissions, `threads.lock()`, `parallel` workers as threads, `fs.watch`, and the playground running in the browser.
 
