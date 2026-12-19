@@ -8,11 +8,13 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.16.0 finishes 1.3× to 7.6× faster than
-CPython 3.14 (whole-program time including startup, identical output required). It is much slower
-than compiled languages such as C, Go or Rust. The table is in the
-[core README](https://github.com/anshumali19/GlowLang-core#-performance), and
-`benchmarks/run-benchmarks.sh` (Linux, macOS) and `run-benchmarks.ps1` (Windows) produce it.
+On the benchmark set in the core repository, GlowLang 1.16.5 finishes 1.4× to 8.4× faster than
+CPython 3.14 (whole-program time including startup, identical output required). On the same seven
+programs it was also faster than Node.js and Ruby on all of them, and than PyPy, Lua 5.4 and PHP on
+most. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
+[core README](https://github.com/anshumali19/GlowLang-core#-performance) and the full report in
+[RESULTS-linux.md](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-linux.md); `benchmarks/run-benchmarks.sh` (Linux, macOS) and
+`run-benchmarks.ps1` (Windows) produce them.
 
 ### How much energy does it use?
 On a Windows laptop (Intel Core i7-14650HX), GlowLang 1.16.5 used less CPU energy than Python 3.13
