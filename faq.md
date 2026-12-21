@@ -8,18 +8,19 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.16.5 finishes 1.4× to 8.4× faster than
+On the benchmark set in the core repository, GlowLang 1.16.6 finishes 1.6× to 7.6× faster than
 CPython 3.14 (whole-program time including startup, identical output required). On the same seven
-programs it was also faster than Node.js and Ruby on all of them, and than PyPy, Lua 5.4 and PHP on
-most. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
+programs it was also faster than Node.js and Ruby on all of them, and than PyPy and PHP on most;
+against Lua 5.4 it was faster on four and even on three. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
 [core README](https://github.com/anshumali19/GlowLang-core#-performance) and the full report in
 [RESULTS-linux.md](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-linux.md); `benchmarks/run-benchmarks.sh` (Linux, macOS) and
 `run-benchmarks.ps1` (Windows) produce them.
 
 ### How much energy does it use?
 On a Windows laptop (Intel Core i7-14650HX), GlowLang 1.16.5 used less CPU energy than Python 3.13
-on each of the six programs where both readings were steady: Python used 2.75× to 26.7× as much
-per pass of the work. The figures come from the CPU's RAPL energy counter, less the idle draw, in
+on each of the six programs where both readings were steady: Python used 2.9× to 24.9× as much
+per pass of the work. Node.js 24 used less energy than GlowLang on three of the four programs
+where both were steady (0.11× to 0.27× as much); GlowLang used less on Lists + dict. The figures come from the CPU's RAPL energy counter, less the idle draw, in
 [RESULTS-energy-windows.md](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md) (`run-benchmarks.ps1`). Repeated runs agree within
 about 27%, so read the ratios as rough.
 
