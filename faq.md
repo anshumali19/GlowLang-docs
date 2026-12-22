@@ -8,7 +8,7 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.16.7 finishes 1.6× to 7.8× faster than
+On the benchmark set in the core repository, GlowLang 1.16.8 finishes 1.7× to 7.4× faster than
 CPython 3.14 (whole-program time including startup, identical output required). On the same seven
 programs it was also faster than Node.js and Ruby on all of them, and than PyPy and PHP on most;
 against Lua 5.4 it was faster on four and even on three. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
