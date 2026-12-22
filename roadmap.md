@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.16.6** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.6.md)).
+The current release is **1.16.7** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.7.md)).
 
 ## Done
 
@@ -60,8 +60,10 @@ The current release is **1.16.6** ([release notes](https://github.com/anshumali1
 * ✅ Dict keys hashed with seeded SipHash; faster dicts that use less memory; 2 MB pages on
   Linux; a seccomp filter for `glowlang run --allow`; build provenance for releases; nested
   functions with their own scope (1.16.6).
-* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.6×–7.6×,
-  measured with 1.16.6), and compared with nine more languages on the same programs.
+* ✅ Typed number buffers; conditions on text, lists and numbers right in compiled code; idle
+  WebSockets on Windows no longer wake once a second (1.16.7).
+* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.6×–7.8×,
+  measured with 1.16.7), and compared with nine more languages on the same programs.
 * ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.9×–24.9× as
   much energy as GlowLang on the programs where both readings were steady, and Node.js 24 less
   than GlowLang on three of four (1.16.5).
