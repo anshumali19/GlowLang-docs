@@ -3,12 +3,12 @@
 Complete example programs live in the
 **[GlowLang-examples](https://github.com/anshumali19/GlowLang-examples)** repository:
 
-* **HTTP server** — routes and responses with the built-in `http` module and a blueprint.
-* **JSON** — parsing, producing, path queries and pretty-printing.
-* **Database** — creating, filling and querying a SQLite database with the `database` package.
-* **AI** — SIMD matrix multiplication, a small neural network, and training a linear model on a
+* **HTTP server**: routes and responses with the built-in `http` module and a blueprint.
+* **JSON**: parsing, producing, path queries and pretty-printing.
+* **Database**: creating, filling and querying a SQLite database with the `database` package.
+* **AI**: SIMD matrix multiplication, a small neural network, and training a linear model on a
   CSV file.
-* **Native modules** — JSON, BLAKE3 hashing, INT4 weights, socket polling and PNG headers in one
+* **Native modules**: JSON, BLAKE3 hashing, INT4 weights, socket polling and PNG headers in one
   pipeline.
 
 Each example runs with the current GlowLang build; the repository README lists which ones need a

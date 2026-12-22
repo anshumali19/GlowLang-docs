@@ -1,16 +1,16 @@
 # GlowLang Tutorial: Building a Counter
 
-Welcome to your first GlowLang tutorial! In this guide, we will walk through the basics of the language by building a simple counter that increments in a loop.
+This page builds a small counter, one step at a time.
 
 ## Step 1: Outputting text
-Let's start by printing a welcome message. In GlowLang, you don't need semicolons or brackets. Just use the `show` keyword!
+`show` prints its values. A statement ends at the end of the line.
 
 ```glow
 show "Welcome to the Counter App!"
 ```
 
 ## Step 2: Creating a Blueprint
-We want an object that holds a number and can increase it. We use a `blueprint` (GlowLang's version of a class) and define its methods as `action`s.
+A `blueprint` is a class, and an `action` is one of its methods. `init` runs when an object is made.
 
 ```glow
 blueprint Counter:
@@ -25,7 +25,7 @@ end
 ```
 
 ## Step 3: Instantiating and Looping
-Now we create our counter and use the `every` loop to increment it 5 times.
+Make a counter and increase it 5 times with an `every` loop, which includes both ends.
 
 ```glow
 let my_counter = Counter(0)
@@ -37,7 +37,7 @@ end
 ```
 
 ## Step 4: Membership checking
-Let's verify that the final value exists in a target list using the `when` and `is in` keywords.
+`when` is `if`, and `is in` looks for a value in a list.
 
 ```glow
 let target_values = [3, 4, 5, 6]
