@@ -19,7 +19,7 @@ The current release is **1.16.9** ([release notes](https://github.com/anshumali1
 * ✅ Language Server Protocol support and editor integrations (VS Code, Neovim, Sublime, Helix,
   JetBrains).
 * ✅ Continuous integration on Windows, Linux (with AddressSanitizer, interpreter-only and GC
-  stress runs) and macOS; 332 test programs with checked output, also run under
+  stress runs) and macOS; more than 360 test programs with checked output, also run under
   ThreadSanitizer.
 * ✅ Releases built and tested by CI for Windows x64, Linux x64 and macOS (Apple silicon and
   Intel), and a Microsoft Store version signed by Microsoft.
@@ -77,7 +77,8 @@ The current release is **1.16.9** ([release notes](https://github.com/anshumali1
 
 * ⏳ **`spawn` threads on several cores**: `parallel` workers already compute on every core,
   each with its own heap, but threads made with `spawn` still share one interpreter lock.
-* ⏳ **Signed downloads outside the Store**, so the Windows zip runs without SmartScreen warnings.
+* ⏳ **A code signature on the Windows zip**, so that it runs without SmartScreen warnings. (All
+  downloads already come with a signed checksum file, which `gdu` checks.)
 
 ## Later
 

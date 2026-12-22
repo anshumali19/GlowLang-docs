@@ -1,21 +1,21 @@
 # GlowLang Documentation
 
-Guides for [GlowLang](https://github.com/anshumali19/GlowLang-core), a fast, free programming
-language with Python-like, natural-language syntax: a bytecode VM with x86-64 and ARM64 JITs, a
+Guides for [GlowLang](https://github.com/anshumali19/GlowLang-core), a free programming
+language that reads close to English: a bytecode VM with x86-64 and ARM64 JITs, a
 generational garbage collector, and built-in HTTP, WebSockets, PostgreSQL, SQLite, JSON and SIMD
 tensors. On its benchmark set (measured with 1.16.9) it runs 1.6× to 7.3× faster than CPython,
 and on a Windows laptop Python 3.13 used 2.9× to 24.9× as much CPU energy as GlowLang 1.16.5
 ([energy results](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md)).
 
-The current release is **1.16.9** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.9.md): files of numbers open as buffers without being read first, buffers can be saved, and starting many threads at once no longer crashes). 1.16.8 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.8.md)) let C functions read and write a buffer without a copy, and endless method recursion raises an error instead of crashing. 1.16.7 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.7.md)) brought a fix for conditions such as `when name:`, which gave wrong answers in compiled code, and typed number buffers. 1.16.6 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.6.md)) brought dict keys hashed with seeded SipHash, faster dicts that use less memory, a seccomp filter for `glowlang run --allow` on Linux, and nested functions with their own scope. 1.16.5 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.5.md)) held `glowlang run --allow` by the kernel on Linux, made GlowWeb wait for all connections in one loop, and fixed what fuzzing found in the file-format readers. 1.16.4 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.4.md)) brought signed downloads checked by `gdu`, `fs.read` and `fs.write` keep every byte, `tcp.connect`, and security fixes. 1.16.3 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.3.md)) brought `glowlang build --c` on macOS and freed idle `parallel` workers. 1.16.2 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.2.md)) made servers accept connections only from the same computer unless given a host. 1.16.0 ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.0.md)) brought declared types, `glowlang build --c` to compile typed functions to C, module permissions, `threads.lock()`, `parallel` workers as threads, `fs.watch`, and the playground running in the browser.
+The current release is **1.16.9** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.9.md)): files of numbers open as buffers without being read first, buffers can be saved, and starting many threads at once no longer crashes. The [roadmap](roadmap.md) lists what each earlier release brought.
 
 ## Contents
 
-* **[Syntax Guide](syntax.md)** — variables, `when`, `every`, blueprints, named arguments, `match`, sets, `??`, `finally`, generators, `with`, decorators, declared types, `time()`
-* **[Tutorial: Building a Counter](tutorials.md)** — your first program
+* **[Syntax Guide](syntax.md)**: variables, `when`, `every`, blueprints, named arguments, `match`, sets, `??`, `finally`, generators, `with`, decorators, declared types, `time()`
+* **[Tutorial: Building a Counter](tutorials.md)**: your first program
 * **[Concurrency, SIMD and Blueprints](concurrency_and_simd.md)**
-* **[Native Modules](tutorials/flagship_hardware_acceleration.md)** — BLAKE3, JSON, INT4 weights, sockets, PNG headers
-* **[Package Manager Guide](package_guide.md)** — installing and publishing packages with `gdu`
+* **[Native Modules](tutorials/flagship_hardware_acceleration.md)**: BLAKE3, JSON, INT4 weights, sockets, PNG headers
+* **[Package Manager Guide](package_guide.md)**: installing and publishing packages with `gdu`
 * **[Examples](examples.md)**
 * **[Roadmap](roadmap.md)**
 * **[FAQ](faq.md)**
@@ -89,7 +89,7 @@ glowlang run app.glow
 ### Building only `gdu`
 
 ```bash
-git clone https://github.com/anshumali19/GlowLang-packages.git
-cd GlowLang-packages/gdu
-gcc gdu.c -o gdu -O2 -lsqlite3 -lcrypto      # or: make
+git clone https://github.com/anshumali19/GlowLang-core.git
+cd GlowLang-core
+make bin/gdu
 ```

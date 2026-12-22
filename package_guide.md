@@ -54,7 +54,8 @@ show response.status, response.body
 
 1. Fork [GlowLang-packages](https://github.com/anshumali19/GlowLang-packages).
 2. Add `packages/<name>/<name>.glow`, a `package.json` and a `README.md`.
-3. Check it with `gdu/package_lint.glow` and test it with the current GlowLang build.
+3. Test it with the current GlowLang build and add it to `index.txt` with
+   `glowlang scripts/make_index.glow`.
 4. Open a pull request (commits signed off with `git commit -s`).
 
 Once a maintainer merges it, anyone can install it with `gdu install <name>`. The full checklist

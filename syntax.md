@@ -1,12 +1,12 @@
 # GlowLang Syntax Guide
 
-GlowLang reads close to plain English while running on a bytecode VM with a JIT compiler. This guide covers the essentials; the full [language reference](https://github.com/anshumali19/GlowLang-core/blob/main/docs/language_reference.md) has everything else.
+This guide covers the essentials; the full [language reference](https://github.com/anshumali19/GlowLang-core/blob/main/docs/language_reference.md) has everything else.
 
-## Key Features
+## At a glance
 * **No Semicolons**: Statements end at the end of the line.
 * **Natural Operators**: Read code like English using `when`, `is`, `is not`, `is in`, and `every`.
 * **Ends with `end`**: Blocks open with `:` and close with `end`.
-* **Simple Output**: Use `show` to print anything without brackets. 
+* **Output**: `show` prints its values, with no brackets.
 
 ---
 
@@ -20,7 +20,7 @@ let my_dict = {"name": "Glow", "version": 2}
 ```
 
 ## 2. Outputting Data
-You can output data to the console using the `show` keyword. You do not need to wrap your arguments in brackets!
+`show` prints its values, separated by spaces:
 
 ```glow
 show "Processing numbers..."
@@ -45,7 +45,7 @@ end
 ```
 
 ### Membership Testing
-You can cleanly check if an item exists within a list, string, or dictionary using `is in` and `is not in`.
+`is in` and `is not in` look for an item in a list, a text or a dictionary's keys.
 
 ```glow
 let my_list = [1, 2, 3]
@@ -70,7 +70,7 @@ end
 ```
 
 ## 5. Object-Oriented Programming (Blueprints)
-Instead of "classes", GlowLang uses `blueprint` to define structures and behavior. Methods are defined using the `action` keyword.
+`blueprint` (or `class`) defines a class, and `action` (or `func`) its methods.
 
 ```glow
 blueprint Counter:

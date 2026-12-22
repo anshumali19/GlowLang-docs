@@ -9,7 +9,7 @@ objects with `blueprint`.
 
 `spawn` runs a function on a new operating-system thread. Threads share one global interpreter
 lock (GIL): only one thread runs GlowLang code at a time, and the lock is released while a
-thread sleeps or waits on the network (`os.sleep`, `os.system`, HTTP and TLS sockets). So
+thread waits (`os.sleep`, the network, another program). So
 threads let a program **wait on several things at once**; they do not run computations on
 several CPU cores in parallel. For that, `parallel.map` and `parallel.Pool` run work on worker
 threads that each have their own interpreter, heap and lock
