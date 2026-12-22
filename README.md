@@ -89,7 +89,7 @@ glowlang run app.glow
 ### Building only `gdu`
 
 ```bash
-git clone https://github.com/anshumali19/GlowLang-packages.git
-cd GlowLang-packages/gdu
-gcc gdu.c -o gdu -O2 -lsqlite3 -lcrypto      # or: make
+git clone https://github.com/anshumali19/GlowLang-core.git
+cd GlowLang-core
+make bin/gdu
 ```
