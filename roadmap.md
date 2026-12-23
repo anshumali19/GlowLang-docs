@@ -72,9 +72,9 @@ The current release is **1.16.10** ([release notes](https://github.com/anshumali
   `glowlang profile --energy`; several ways around module permissions closed (1.16.10).
 * ✅ Faster than CPython 3.14 on every program in the benchmark set (1.7×–8.8×,
   measured with 1.16.10), and compared with nine more languages on the same programs.
-* ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.9×–24.9× as
-  much energy as GlowLang on the programs where both readings were steady, and Node.js 24 less
-  than GlowLang on three of four (1.16.5).
+* ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.7×–29.9× as
+  much energy as GlowLang on the seven programs, and Node.js 24 less than GlowLang on the six
+  where its reading was steady (1.16.10).
 
 ## Next
 
