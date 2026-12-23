@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.16.9** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.9.md)).
+The current release is **1.16.10** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.16.10.md)).
 
 ## Done
 
@@ -67,8 +67,11 @@ The current release is **1.16.9** ([release notes](https://github.com/anshumali1
 * ✅ Files of numbers open as buffers with `fs.mmap_buffer`; `fs.write` and `fs.append` save
   buffers; fixes for many threads at once, `fs` paths on Windows, and `fs.copy` onto the same
   file (1.16.9).
-* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.6×–7.3×,
-  measured with 1.16.9), and compared with nine more languages on the same programs.
+* ✅ Buffer reads and writes in compiled code; faster sorting, start-up and, on Linux, busy web
+  servers; `glowlang build --c` reads buffers and compiles simple loops that write them;
+  `glowlang profile --energy`; several ways around module permissions closed (1.16.10).
+* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.7×–8.8×,
+  measured with 1.16.10), and compared with nine more languages on the same programs.
 * ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.9×–24.9× as
   much energy as GlowLang on the programs where both readings were steady, and Node.js 24 less
   than GlowLang on three of four (1.16.5).
