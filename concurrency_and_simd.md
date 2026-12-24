@@ -14,6 +14,8 @@ threads let a program **wait on several things at once**; they do not run comput
 several CPU cores in parallel. For that, `parallel.map` and `parallel.Pool` run work on worker
 threads that each have their own interpreter, heap and lock
 ([using every core](https://github.com/anshumali19/GlowLang-core/blob/main/docs/process_guide.md#using-every-core-import-parallel)).
+With `parallel.fill`, the workers write one large shared buffer together, each its own part, without
+copying it ([several workers on one buffer](https://github.com/anshumali19/GlowLang-core/blob/main/docs/process_guide.md#several-workers-on-one-buffer)).
 
 ```glow
 func worker(id):
