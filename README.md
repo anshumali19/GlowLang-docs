@@ -4,7 +4,7 @@ Guides for [GlowLang](https://github.com/anshumali19/GlowLang-core), a free prog
 language that reads close to English: a bytecode VM with x86-64 and ARM64 JITs, a
 generational garbage collector, and built-in HTTP, WebSockets, PostgreSQL, SQLite, JSON and SIMD
 tensors. On its benchmark set (measured with 1.17.0) it runs 1.5× to 8.7× faster than CPython,
-and on a Windows laptop Python 3.13 used 2.7× to 29.9× as much CPU energy as GlowLang 1.16.10
+and on a Windows laptop Python 3.13 used 2.8× to 28.9× as much CPU energy as GlowLang 1.17.0
 ([energy results](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md)).
 
 The current release is **1.17.0** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.0.md)): workers on several cores read and write one shared buffer without copying it, lambdas and nested functions that use outer variables are compiled, and seven bugs are fixed. The [roadmap](roadmap.md) lists what each earlier release brought.
