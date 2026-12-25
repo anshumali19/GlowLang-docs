@@ -8,7 +8,7 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.17.0 finishes 1.5× to 8.7× faster than
+On the benchmark set in the core repository, GlowLang 1.17.1 finishes 1.7× to 8.7× faster than
 CPython 3.14 (whole-program time including startup, identical output required). On the same seven
 programs it was also faster than Node.js, Ruby and PyPy on all of them, and than PHP on five;
 against Lua 5.4 it was faster on six and even on one. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
@@ -54,8 +54,8 @@ times each against Python.
 
 ### Is GlowLang like Python?
 Close. Blocks end with `end` instead of depending on indentation, and keywords such as `show`,
-`when`, `every` and `blueprint` read like English, while `if`, `else`, `for each`, `class` and
-`print` work too. `//`, `%`, slices, f-strings, comprehensions and named arguments follow
+`when`, `every`, `blueprint`, `give back`, `loop when` and `choose` read like English. The words
+known from Python (`if`, `else`, `class`, `print`, `return`, `while`, `match` and others) work too. `//`, `%`, slices, f-strings, comprehensions and named arguments follow
 Python's rules, and `...rest` does what `*args` does.
 
 ### How do I write a comment?

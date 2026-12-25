@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.17.0** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.0.md)).
+The current release is **1.17.1** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.1.md)).
 
 ## Done
 
@@ -19,7 +19,7 @@ The current release is **1.17.0** ([release notes](https://github.com/anshumali1
 * ✅ Language Server Protocol support and editor integrations (VS Code, Neovim, Sublime, Helix,
   JetBrains).
 * ✅ Continuous integration on Windows, Linux (with AddressSanitizer, interpreter-only and GC
-  stress runs) and macOS; more than 390 test programs with checked output, also run under
+  stress runs) and macOS; more than 400 test programs with checked output, also run under
   ThreadSanitizer.
 * ✅ Releases built and tested by CI for Windows x64, Linux x64 and macOS (Apple silicon and
   Intel), and a Microsoft Store version signed by Microsoft.
@@ -73,8 +73,12 @@ The current release is **1.17.0** ([release notes](https://github.com/anshumali1
 * ✅ Workers read shared buffers without a copy, and write one together with `parallel.fill`;
   `fill` and `copy_from` for buffers; list comprehensions, `//`, and lambdas and nested functions
   that use outer variables run as compiled code; seven bugs fixed (1.17.0).
-* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.5×–8.7×,
-  measured with 1.17.0), and compared with nine more languages on the same programs.
+* ✅ GlowLang's own words for statements that only had names known from other languages (`give back`,
+  `loop when`, `hand out`, `using`, `choose` / `option`, `attempt` / `always`), with the old ones still
+  working; new methods such as `find_last`, `cut_at`, `get_or_add` and `in_order`; faster `throw`,
+  `join` and big-number division; fixes for bugs that gave wrong results (1.17.1).
+* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.7×–8.7×,
+  measured with 1.17.1), and compared with nine more languages on the same programs.
 * ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.8×–28.9× as
   much energy as GlowLang on the seven programs, and Node.js 24 less than GlowLang on six
   (1.17.0).

@@ -57,7 +57,7 @@ let v1 = tensor.zeros(1000)
 let v2 = tensor.zeros(1000)
 
 let i = 0
-while i < 1000:
+loop when i < 1000:
     v1[i] = 10.5
     v2[i] = 20.5
     i = i + 1
@@ -82,7 +82,7 @@ blueprint HardwareNode:
     end
 
     action get_status():
-        return "ONLINE"
+        give back "ONLINE"
     end
 end
 

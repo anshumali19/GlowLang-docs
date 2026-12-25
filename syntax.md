@@ -60,12 +60,18 @@ end
 ```
 
 ## 4. Loops (Every)
-Loops in GlowLang use the `every` keyword (or `for each`); `from 1 to 5` includes both ends. 
+Loops in GlowLang use the `every` keyword (or `for each`); `from 1 to 5` includes both ends.
+`loop when` (or `while`) repeats as long as a condition is true.
 
 ```glow
 show "Looping from 1 to 5:"
 every i in from 1 to 5:
     show i
+end
+
+let left = 3
+loop when left > 0:
+    left -= 1
 end
 ```
 
@@ -92,21 +98,38 @@ show "c.val after inc:", c.val
 
 ## 6. Functional Operations
 Lists have `map`, `filter` and `reduce` methods, and the `natural` library adds English-style helpers:
-`keep`, `apply`, `even`, `avg`, `root` and `dist`. Inline functions are written with `lambda`.
+`keep`, `apply`, `even`, `avg`, `root` and `dist`. Inline functions are written as a `func` without a name (or `lambda`).
 
 ```glow
 use "natural"
 
 let nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-show "Squares:", nums.map(lambda(n): n * n)
+show "Squares:", nums.map(func(n): n * n)
 
 # Filter list (keep evens)
-let evens = keep(lambda(n): even(n), nums)
+let evens = keep(func(n): even(n), nums)
 show "Evens:", evens
 
 # Map list (double elements)
-let doubled = apply(lambda(n): n * 2, evens)
+let doubled = apply(func(n): n * 2, evens)
 show "Doubled:", doubled
+```
+
+Since 1.17.1 lists also have `in_order`, `backwards`, `numbered` and `pair_up`, which give new
+lists, texts have `find_last`, `cut_at` and `code`, and dictionaries have `get_or_add`:
+
+```glow
+let scores = [88, 72, 95]
+show scores.in_order()                    # [72, 88, 95]
+show scores.backwards()                   # [95, 72, 88]
+show ["tea", "milk"].numbered(1)          # [[1, "tea"], [2, "milk"]]
+show ["tea", "milk"].pair_up([2, 1])      # [["tea", 2], ["milk", 1]]
+show "a/b/c".find_last("/")               # 3
+show "host:80".cut_at(":")                # ["host", ":", "80"]
+show "A".code()                           # 65
+let groups = {}
+groups.get_or_add("fruit", []).push("apple")
+show groups                               # {"fruit": ["apple"]}
 ```
 
 ## 7. Comments and Numbers
@@ -122,21 +145,22 @@ show 6 & 3, 6 | 3, 1 << 10        # 2 7 1024
 ```
 
 ## 8. Functions: Defaults, Named Arguments, `...rest`, `**opts` and Spreading
+`give back` (or `return`) ends a function with a value.
 
 ```glow
 func order(item, qty = 1, gift = false):
-    return f"{qty} x {item}, gift: {gift}"
+    give back f"{qty} x {item}, gift: {gift}"
 end
 show order("tea", gift = true)    # 1 x tea, gift: true
 
 func total(first, ...rest):
-    return first + sum(rest)
+    give back first + sum(rest)
 end
 let more = [2, 3, 4]
 show total(1, ...more)            # 10
 
 func tag(name, **attrs):          # **attrs collects the name = value arguments left over
-    return name + " " + str(attrs)
+    give back name + " " + string(attrs)
 end
 show tag("p", id = "intro")       # p {"id": "intro"}
 show tag("a", **{"href": "/"})    # a {"href": "/"}
@@ -151,21 +175,22 @@ let first, ...others = [10, 20, 30]
 show a, b, first, others          # 2 1 10 [20, 30]
 ```
 
-## 10. Match and Enums
+## 10. Choose and Enums
+`choose` runs the first `option` that fits the value, or `otherwise`. `match` / `case` mean the same.
 
 ```glow
 enum Level: LOW, MEDIUM, HIGH
 
 func describe(value):
-    match value:
-        case 0:
-            return "zero"
-        case 1, 2, 3:
-            return "small"
-        case [head, ...tail]:
-            return f"a list starting with {head}"
+    choose value:
+        option 0:
+            give back "zero"
+        option 1, 2, 3:
+            give back "small"
+        option [head, ...tail]:
+            give back f"a list starting with {head}"
         otherwise:
-            return "something else"
+            give back "something else"
     end
 end
 show describe(2), describe([5, 6]), Level.HIGH    # small a list starting with 5 Level.HIGH
@@ -193,20 +218,21 @@ port ??= 8080
 show port                         # 8080
 ```
 
-## 13. Errors: `try`, `catch`, `finally`
+## 13. Errors: `attempt`, `catch`, `always`
+`attempt` can also be written `try`, and `always` can be written `finally`.
 
 ```glow
 func parse_age(text):
-    try:
+    attempt:
         let n = int(text)
         when n < 0:
             throw "age cannot be negative"
         end
-        return n
+        give back n
     catch e:
         show "bad input:", e
-        return none
-    finally:
+        give back none
+    always:
         show "checked", text
     end
 end
@@ -215,16 +241,16 @@ show parse_age("-3")
 ```
 
 ## 14. Generators
-A function with `yield` in it hands over values one at a time, as they are asked for, so it can
-even be endless. `next(g)` takes one value; `yield from` hands over every item of another
-sequence; `g.close()` finishes a generator early, running the `finally` blocks around where it
+A function with `hand out` (or `yield`) in it hands over values one at a time, as they are asked for, so it can
+even be endless. `next(g)` takes one value; `hand out from` hands over every item of another
+sequence; `g.close()` finishes a generator early, running the `always` blocks around where it
 is paused.
 
 ```glow
 func count_up(limit):
     let i = 0
-    while i < limit:
-        yield i
+    loop when i < limit:
+        hand out i
         i += 1
     end
 end
@@ -237,12 +263,12 @@ h.close()
 show next(h, "closed")                   # closed
 ```
 
-## 15. With Blocks
-`with` uses a resource for a block and lets go of it however the block ends, even on an error.
+## 15. Using Blocks
+`using` (or `with`) uses a resource for a block and lets go of it however the block ends, even on an error.
 Objects take part with `enter()` / `exit(error)` methods, or just `close()`.
 
 ```glow
-with sqlite.open(":memory:") as db:
+using sqlite.open(":memory:") as db:
     sqlite.exec(db, "CREATE TABLE notes (text TEXT)")
     sqlite.exec(db, "INSERT INTO notes VALUES ('hello')")
 end                                       # db is closed here
@@ -258,18 +284,18 @@ import "functools"
 @cache
 func fib(n):
     when n < 2:
-        return n
+        give back n
     end
-    return fib(n - 1) + fib(n - 2)
+    give back fib(n - 1) + fib(n - 2)
 end
 show fib(90)                              # 2880067194370816120, at once
 
 func shout(f):
-    return lambda(...args, **opts): str(f(...args, **opts)).upper() + "!"
+    give back func(...args, **opts): string(f(...args, **opts)).upper() + "!"
 end
 @shout
 func greet(name):
-    return "hello " + name
+    give back "hello " + name
 end
 show greet("asha")                        # HELLO ASHA!
 ```
@@ -286,20 +312,20 @@ interpreter and in compiled code alike. `glowlang build --c` compiles typed `int
 ```glow
 func fib(n: int) -> int:
     when n < 2:
-        return n
+        give back n
     end
-    return fib(n - 1) + fib(n - 2)
+    give back fib(n - 1) + fib(n - 2)
 end
 
 func half(x as float) gives float:
-    return x / 2
+    give back x / 2
 end
 
 show fib(20)                              # 6765
 show half(3)                              # 1.5
 let count: int = 0
 count += 1
-try:
+attempt:
     fib("5")
 catch e:
     show e                                # fib: n must be int, not string
@@ -313,7 +339,7 @@ code between them took.
 ```glow
 let start = time()
 let total = 0
-for i in range(1000000):
+for each i in range(1000000):
     total += i
 end
 show total                                # 499999500000
