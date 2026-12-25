@@ -37,7 +37,7 @@ show json.scan_fast(raw)            # {"key": "txn", "val": "SOV-8821"}
 waiting, waiting up to `timeout_ms` (it uses `select`).
 ```glow
 let server = http.listen(8080)
-if net_fast.poll_fast(server, 100):
+when net_fast.poll_fast(server, 100):
     let client = http.accept(server)
 end
 ```

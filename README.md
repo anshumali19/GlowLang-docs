@@ -3,15 +3,15 @@
 Guides for [GlowLang](https://github.com/anshumali19/GlowLang-core), a free programming
 language that reads close to English: a bytecode VM with x86-64 and ARM64 JITs, a
 generational garbage collector, and built-in HTTP, WebSockets, PostgreSQL, SQLite, JSON and SIMD
-tensors. On its benchmark set (measured with 1.17.0) it runs 1.5× to 8.7× faster than CPython,
+tensors. On its benchmark set (measured with 1.17.1) it runs 1.7× to 8.7× faster than CPython,
 and on a Windows laptop Python 3.13 used 2.8× to 28.9× as much CPU energy as GlowLang 1.17.0
 ([energy results](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md)).
 
-The current release is **1.17.0** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.0.md)): workers on several cores read and write one shared buffer without copying it, lambdas and nested functions that use outer variables are compiled, and seven bugs are fixed. The [roadmap](roadmap.md) lists what each earlier release brought.
+The current release is **1.17.1** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.1.md)): GlowLang's own words such as `give back`, `loop when` and `choose`, new text, list and dict methods, and fixes for bugs that gave wrong results. The [roadmap](roadmap.md) lists what each earlier release brought.
 
 ## Contents
 
-* **[Syntax Guide](syntax.md)**: variables, `when`, `every`, blueprints, named arguments, `match`, sets, `??`, `finally`, generators, `with`, decorators, declared types, `time()`
+* **[Syntax Guide](syntax.md)**: variables, `when`, `every`, blueprints, named arguments, `choose`, sets, `??`, `attempt` / `always`, generators, `using`, decorators, declared types, `time()`
 * **[Tutorial: Building a Counter](tutorials.md)**: your first program
 * **[Concurrency, SIMD and Blueprints](concurrency_and_simd.md)**
 * **[Native Modules](tutorials/flagship_hardware_acceleration.md)**: BLAKE3, JSON, INT4 weights, sockets, PNG headers
