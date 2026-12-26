@@ -8,7 +8,7 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.17.2 finishes 1.7× to 13.4× faster than
+On the benchmark set in the core repository, GlowLang 1.17.3 finishes 1.6× to 12.8× faster than
 CPython 3.14 (whole-program time including startup, identical output required). On the same seven
 programs it was also faster than Node.js, Ruby and PyPy on all of them, and than PHP on five;
 against Lua 5.4 it was faster on six and even on one. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
@@ -18,9 +18,9 @@ against Lua 5.4 it was faster on six and even on one. LuaJIT, Go, Rust and C wer
 
 ### How much energy does it use?
 On a Windows laptop (Intel Core i7-14650HX), GlowLang 1.17.2 used less CPU energy than Python 3.13
-on all four programs where both readings were steady: Python used 2.8× to 16.1× as much per pass of the work. Node.js 24 used
-less energy than GlowLang on four of the five programs with steady readings (0.34× to 0.38× as much) and more on the
-lists and dict program (1.32×). The figures come from the CPU's RAPL energy counter, less the idle draw, in
+on all seven programs: Python used 2.8× to 16.1× as much per pass of the work on six of them, and about 150× on
+a plain loop. Node.js 24 used less energy than GlowLang on five (0.34× to 0.45× as much) and more on the
+lists and dict program (1.32×); its reading for the loop is too small to compare. The figures come from the CPU's RAPL energy counter, less the idle draw, in
 [RESULTS-energy-windows.md](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md) (`run-benchmarks.ps1`). Repeated runs agree within
 about 27%, so read the ratios as rough.
 

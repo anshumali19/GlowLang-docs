@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.17.2** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.2.md)).
+The current release is **1.17.3** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.3.md)).
 
 ## Done
 
@@ -80,11 +80,13 @@ The current release is **1.17.2** ([release notes](https://github.com/anshumali1
 * ✅ Loops over numbers, lists, texts and object fields keep their variables in CPU registers, and small
   functions are written into them; `glowlang check` finds undefined names; `gdu` on Windows no longer
   runs a `curl.exe` or `tar.exe` found in the current folder (1.17.2).
-* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.7×–13.4×,
-  measured with 1.17.2), and compared with nine more languages on the same programs.
+* ✅ More loops stay in the fast code: `for each i in range(n)` without building a list, rounding,
+  `math.sqrt`, `math.pi`, `l[-1]`, shifts by a variable and comparing with `none` (1.17.3).
+* ✅ Faster than CPython 3.14 on every program in the benchmark set (1.6×–12.8×,
+  measured with 1.17.3), and compared with nine more languages on the same programs.
 * ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.8×–16.1× as
-  much energy as GlowLang on the four programs with steady readings, and Node.js 24 less than
-  GlowLang on four of five (1.17.2).
+  much energy as GlowLang on six programs and about 150× on a plain loop, and Node.js 24 less than
+  GlowLang on five of the six that can be compared (1.17.2).
 
 ## Next
 
