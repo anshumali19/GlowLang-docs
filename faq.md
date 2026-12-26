@@ -8,7 +8,7 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.17.1 finishes 1.7× to 8.7× faster than
+On the benchmark set in the core repository, GlowLang 1.17.2 finishes 1.7× to 13.4× faster than
 CPython 3.14 (whole-program time including startup, identical output required). On the same seven
 programs it was also faster than Node.js, Ruby and PyPy on all of them, and than PHP on five;
 against Lua 5.4 it was faster on six and even on one. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
@@ -31,7 +31,7 @@ release with one `curl` command: see [Installing GlowLang](README.md#installing-
 
 ### How do I run a program?
 `glowlang run app.glow`, or just `glowlang app.glow`. With no file, `glowlang` opens a REPL, and
-`glowlang check app.glow` reports syntax errors without running anything.
+`glowlang check app.glow` reports syntax errors and undefined names without running anything.
 
 ### How do I start a project?
 
