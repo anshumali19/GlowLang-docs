@@ -82,9 +82,9 @@ The current release is **1.17.2** ([release notes](https://github.com/anshumali1
   runs a `curl.exe` or `tar.exe` found in the current folder (1.17.2).
 * ✅ Faster than CPython 3.14 on every program in the benchmark set (1.7×–13.4×,
   measured with 1.17.2), and compared with nine more languages on the same programs.
-* ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.7×–30.3× as
-  much energy as GlowLang on the six programs with steady readings, and Node.js 24 less than
-  GlowLang on six of seven (1.17.1).
+* ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.8×–16.1× as
+  much energy as GlowLang on the four programs with steady readings, and Node.js 24 less than
+  GlowLang on four of five (1.17.2).
 
 ## Next
 
