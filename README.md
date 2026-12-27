@@ -8,7 +8,7 @@ and on a Windows laptop Python 3.13 used 2.6× to 16.3× as much CPU energy as G
 programs and about 160× on a plain loop
 ([energy results](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md)).
 
-The current release is **1.17.3** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.3.md)): faster loops over `range`, with rounding, `math`, `l[-1]`, shifts and comparisons with `none`. The [roadmap](roadmap.md) lists what each earlier release brought.
+The current release is **1.17.4** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.4.md)): faster function calls, small lists, `split`, sorting numbers and `replace`, and an error instead of a crash for texts over 2 GB. The [roadmap](roadmap.md) lists what each earlier release brought.
 
 ## Contents
 
