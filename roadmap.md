@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.17.3** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.3.md)).
+The current release is **1.17.4** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.4.md)).
 
 ## Done
 
@@ -82,6 +82,7 @@ The current release is **1.17.3** ([release notes](https://github.com/anshumali1
   runs a `curl.exe` or `tar.exe` found in the current folder (1.17.2).
 * ✅ More loops stay in the fast code: `for each i in range(n)` without building a list, rounding,
   `math.sqrt`, `math.pi`, `l[-1]`, shifts by a variable and comparing with `none` (1.17.3).
+* ✅ Faster function calls, lists of 5 to 16 items, `split`, sorting numbers and `replace` (1.17.4).
 * ✅ Faster than CPython 3.14 on every program in the benchmark set (1.6×–12.8×,
   measured with 1.17.3), and compared with nine more languages on the same programs.
 * ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 2.6×–16.3× as
