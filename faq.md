@@ -1,5 +1,19 @@
 # Frequently Asked Questions
 
+### What changed in 1.17.6?
+
+**Do I need Excel or an extra package?** `excel.write` and `gzip` are built in. Load the
+bundled mail library with `use "mail"`. See the [three examples](examples.md).
+
+**Why does an old script now raise an error?** Slicing a dict, a number or `none` now
+raises an error. Paths, commands, SQL text and PostgreSQL connection options reject zero
+bytes. File contents, process output and bound SQL values can still contain them.
+In a PostgreSQL URL, write `%2500` for the literal text `%00`.
+
+**Why did PostgreSQL refuse a password?** In the default `prefer` mode, GlowLang
+refuses to send a plain password to a remote server without TLS. Enable TLS on the server and use
+`verify-full` with a trusted certificate to check its identity.
+
 ### Is GlowLang interpreted or compiled?
 Both. Source code is compiled to bytecode, which a register-based virtual machine runs. Functions
 that run often, and loops that run long, are compiled at runtime into native x86-64 or ARM64

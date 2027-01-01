@@ -8,7 +8,9 @@ and on a Windows laptop Python 3.13 used 3.4× to 17.2× as much CPU energy as G
 programs and about 160× on a plain loop
 ([energy results](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md)).
 
-The current release is **1.17.5** ([what's new](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.5.md)): faster texts, dicts, sets and function values, libraries for XML, exact decimals, statistics, MessagePack and sign-in codes, verified TLS for `tcp`, and a fix for wrong results in compiled functions with default arguments. The [roadmap](roadmap.md) lists what each earlier release brought.
+The current release is **1.17.6** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.6.md)).
+Write Excel workbooks with `excel.write`, send mail over SMTP and pack or unpack gzip data.
+See the [examples](examples.md), [compatibility notes](faq.md#what-changed-in-1176) and [roadmap](roadmap.md).
 
 ## Contents
 

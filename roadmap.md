@@ -1,6 +1,6 @@
 # GlowLang Roadmap
 
-The current release is **1.17.5** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.5.md)).
+The current release is **1.17.6** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.6.md)).
 
 ## Done
 
@@ -85,6 +85,8 @@ The current release is **1.17.5** ([release notes](https://github.com/anshumali1
 * ✅ Faster function calls, lists of 5 to 16 items, `split`, sorting numbers and `replace` (1.17.4).
 * ✅ `xml`, `decimal`, `stats`, `msgpack` and `one_time`; `tcp.tls`; more names from Python; faster texts,
   dicts, sets, function values and default arguments (1.17.5).
+* Excel export, SMTP mail, gzip, and `uint8` buffers for `conn.send`, HTTP request bodies and
+  `crypto.base64`. The checker warns about missing modules (1.17.6).
 * ✅ Faster than CPython 3.14 on every program in the benchmark set (1.9×–13.2×,
   measured with 1.17.5), and compared with nine more languages on the same programs.
 * ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 3.4×–17.2× as

@@ -207,6 +207,16 @@ show {w: len(w) for each w in ["glow", "lang"]}           # {"glow": 4, "lang": 
 ```
 
 ## 12. Working with `none`
+
+Since 1.17.6, slicing `none`, a number or a dict raises an error. If a value is either
+a list or `none`, choose a default before taking the slice.
+
+```glow
+let results = none
+let rows = results ?? []
+show rows[:3]    # []
+```
+
 `a ?? b` gives `b` only when `a` is `none`, and `a?.b` gives `none` instead of an error when `a`
 is `none`.
 
