@@ -3,14 +3,15 @@
 Guides for [GlowLang](https://github.com/anshumali19/GlowLang-core), a free programming
 language that reads close to English: a bytecode VM with x86-64 and ARM64 JITs, a
 generational garbage collector, and built-in HTTP, WebSockets, PostgreSQL, SQLite, JSON and SIMD
-tensors. On its benchmark set (measured with 1.17.6) it runs 1.8× to 13.0× faster than CPython,
+tensors. On its benchmark set (measured with 1.17.7) it runs 1.8× to 13.4× faster than CPython,
 and on a Windows laptop Python 3.13 used 3.4× to 17.2× as much CPU energy as GlowLang 1.17.5 on six
 programs and about 160× on a plain loop
 ([energy results](https://github.com/anshumali19/GlowLang-core/blob/main/benchmarks/RESULTS-energy-windows.md)).
 
-The current release is **1.17.6** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.6.md)).
-Write Excel workbooks with `excel.write`, send mail over SMTP and pack or unpack gzip data.
-See the [examples](examples.md), [compatibility notes](faq.md#what-changed-in-1176) and [roadmap](roadmap.md).
+The current release is **1.17.7** ([release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.7.md)).
+Running out of memory can be caught like any error, and mathematical functions, loops over texts,
+sets and big numbers are faster.
+See the [examples](examples.md), [what changed](faq.md#what-changed-in-1177) and [roadmap](roadmap.md).
 
 ## Contents
 

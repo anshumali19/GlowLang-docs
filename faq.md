@@ -1,5 +1,15 @@
 # Frequently Asked Questions
 
+### What changed in 1.17.7?
+
+**Can a program go on when memory runs out?** Yes, in most cases. A list, dict, set or text that is too
+big for the memory left raises `out of memory`, which `catch` handles. Some requests still end the
+program; the [language reference](https://github.com/anshumali19/GlowLang-core/blob/main/docs/language_reference.md#out-of-memory)
+names them.
+
+**How do I add many items to a set?** `s.add_all(items)` takes a list, a set, a text or a dict.
+`s.update(items)` does the same.
+
 ### What changed in 1.17.6?
 
 **Do I need Excel or an extra package?** `excel.write` and `gzip` are built in. Load the
@@ -22,7 +32,7 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.17.6 finishes 1.8× to 13.0× faster than
+On the benchmark set in the core repository, GlowLang 1.17.7 finishes 1.8× to 13.4× faster than
 CPython 3.14 (whole-program time including startup, identical output required). On the same seven
 programs it was also faster than Node.js, Ruby and PyPy on all of them, and than PHP on five;
 against Lua 5.4 it was faster on six and close on one. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
