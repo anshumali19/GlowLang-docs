@@ -93,9 +93,9 @@ The current release is **1.17.8** ([release notes](https://github.com/anshumali1
   crashes with very large programs, and wrong results; faster dicts in loops and big numbers (1.17.8).
 * ✅ Faster than CPython 3.14 on every program in the benchmark set (1.9×–14.0×,
   measured with 1.17.8), and compared with nine more languages on the same programs.
-* ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 3.5×–17.0× as
-  much energy as GlowLang on six programs and about 170× on a plain loop, and Node.js 24 less than
-  GlowLang on six of the seven (1.17.7).
+* ✅ Energy measured on Windows with the CPU's RAPL counter: Python 3.13 used 3.4×–18.7× as
+  much energy as GlowLang on six programs and about 160× on a plain loop, and Node.js 24 less than
+  GlowLang on six of the seven (1.17.8).
 
 ## Next
 
