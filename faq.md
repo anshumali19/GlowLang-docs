@@ -1,5 +1,18 @@
 # Frequently Asked Questions
 
+### What changed in 1.17.8?
+
+**Should I update?** Yes, above all if you serve a folder with GlowWeb on Windows: version 1.17.7 could send
+hidden files such as `.env` under their short Windows name. The [release notes](https://github.com/anshumali19/GlowLang-core/blob/main/docs/release_notes_1.17.8.md)
+list the other security fixes.
+
+**Why does my program now raise an error?** Some mistakes used to pass: an unknown escape such as `\q` in
+a regular expression, TOML that TOML 1.0 does not allow, XML or TOML that is not UTF-8, `0 ** -1` (it gave `inf`), and a
+column that does not exist in an ORM query.
+
+**Does `app.use_before` protect WebSocket routes?** No, it does not run for them. Check the login in the handler; see the
+[WebSocket guide](https://github.com/anshumali19/GlowLang-core/blob/main/docs/websocket.md).
+
 ### What changed in 1.17.7?
 
 **Can a program go on when memory runs out?** Yes, in most cases. A list, dict, set or text that is too
@@ -32,7 +45,7 @@ compiled code cannot handle continues in the interpreter with the same result. M
 by a generational garbage collector.
 
 ### How fast is it?
-On the benchmark set in the core repository, GlowLang 1.17.7 finishes 1.8× to 13.4× faster than
+On the benchmark set in the core repository, GlowLang 1.17.8 finishes 1.9× to 14.0× faster than
 CPython 3.14 (whole-program time including startup, identical output required). On the same seven
 programs it was also faster than Node.js, Ruby and PyPy on all of them, and than PHP on five;
 against Lua 5.4 it was faster on six and close on one. LuaJIT, Go, Rust and C were faster on nearly every program. The table is in the
